@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "space-explorer"
+version = "0.1.0"
+description = "A modular space exploration system for calculating and simulating physical conditions on planets, stars, and exoplanets."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "Project-S", email = "noreply@example.com" }
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "astropy>=5.3",
+  "matplotlib>=3.7",
+  "plotly>=5.0",
+]
+
+[project.optional-dependencies]
+ml = [
+  "torch>=2.2; platform_system != 'Darwin' or platform_machine != 'arm64'",
+]
+tf = [
+  "tensorflow>=2.12; platform_system != 'Darwin' or platform_machine != 'arm64'",
+]
+dev = [
+  "pytest>=7.0",
+  "ruff>=0.4.0",
+  "mypy>=1.6",
+]
+
+[project.scripts]
+space-explorer = "space_explorer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["space_explorer*"]
+exclude = ["tests*"]
+
+
+
